@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  RUST_VERSION: "1.99.1"
+  SOLANA_VERSION: "4.1.2"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --component clippy,rustfmt
+          rustup default "$RUST_VERSION"
+
+      - name: Install the Solana tools
+        run: |
+          sh -c "$(curl -sSfL "https://release.anza.xyz/v$SOLANA_VERSION/install")"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      # One at a time: together, one crate can hide a feature missing in another.
+      - name: Lint each crate alone
+        run: |
+          cargo clippy --locked -p sgt-verify --lib -- -D warnings
+          cargo clippy --locked -p sgt-test-kit --lib -- -D warnings
+          cargo clippy --locked -p sgt-test-kit --lib --features litesvm -- -D warnings
+          cargo clippy --locked -p sgt-test-program --lib -- -D warnings
+
+      - name: Build the test program for Solana
+        run: cargo build-sbf --manifest-path test-program/Cargo.toml
+
+      - name: Test
+        run: cargo test --locked --workspace

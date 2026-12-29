@@ -1,0 +1,19 @@
+[workspace]
+members = ["sgt-verify", "sgt-test-kit", "test-program"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["SolanaChetis"]
+repository = "https://github.com/solanachetis/sgt-rust"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+# The entrypoint macro checks cfgs that only exist in the Solana toolchain.
+[workspace.lints.rust.unexpected_cfgs]
+level = "warn"
+check-cfg = ['cfg(target_os, values("solana"))', 'cfg(feature, values("custom-heap", "custom-panic"))']

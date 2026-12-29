@@ -1,0 +1,22 @@
+[package]
+name = "sgt-test-program"
+description = "Smallest program that calls sgt-verify. Only used by the tests."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+sgt-verify = { path = "../sgt-verify" }
+solana-account-info = "3.1"
+solana-address = "2.8"
+solana-program-entrypoint = "3.1.1"
+solana-program-error = "3.0"

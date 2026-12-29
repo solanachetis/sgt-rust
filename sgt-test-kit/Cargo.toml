@@ -1,0 +1,21 @@
+[package]
+name = "sgt-test-kit"
+description = "Genuine-looking and fake Seeker Genesis Tokens (SGT) for testing Solana programs. Unofficial."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[features]
+# Adds `SgtCase::install`, which puts a case into a LiteSVM instance.
+litesvm = ["dep:litesvm", "dep:solana-account"]
+
+[dependencies]
+litesvm = { version = "0.18.6", optional = true }
+solana-account = { version = "4.3", optional = true }
+solana-address = { version = "2.8", features = ["atomic", "copy", "curve25519", "std"] }

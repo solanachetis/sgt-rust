@@ -1,0 +1,16 @@
+# Build output
+target/
+
+# Secrets: never commit
+*.pem
+*.key
+keypair*.json
+*-keypair.json
+id.json
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
